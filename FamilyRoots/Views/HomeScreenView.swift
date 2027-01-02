@@ -56,7 +56,7 @@ private struct SecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .foregroundStyle(.accentBrown)
+            .foregroundStyle(Color.accentBrown)
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity)
             .background(.white.opacity(0.9))

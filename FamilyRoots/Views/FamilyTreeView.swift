@@ -40,7 +40,7 @@ private struct RecursiveFamilyTreeView: View {
                     if !member.children.isEmpty {
                         Label(isExpanded ? "Tap to collapse" : "Tap to expand", systemImage: isExpanded ? "chevron.up" : "chevron.down")
                             .font(.caption2)
-                            .foregroundStyle(.accentBrown)
+                            .foregroundStyle(Color.accentBrown)
                     }
                 }
             }
