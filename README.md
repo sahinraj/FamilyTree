@@ -15,6 +15,12 @@ xcodebuild -project FamilyRoots.xcodeproj -scheme FamilyRoots \
 
 Expand and collapse family nodes after opening the sample tree. The project contains its asset catalog in `FamilyRoots/Assets.xcassets`. The demo does not yet include a production app icon or App Store configuration.
 
+Run `bash Tests/run-ui-tests.sh` for the simulator UI regressions. It creates and
+deletes its own simulator and checks that leaf cards are read-only, subtrees can
+expand/collapse, and a collapsed root stays collapsed after backgrounding. The
+same tests run in CI. Set `UI_TEST_RESULTS` to an absolute `.xcresult` path to
+retain results; otherwise temporary build and result files are removed.
+
 ## Structure
 
 - `FamilyRoots/Models/` — sample family member values

@@ -12,6 +12,9 @@ struct FamilyNodeView: View {
                     Text(member.initials)
                         .foregroundStyle(.white)
                         .bold()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                        .accessibilityHidden(true)
                 )
 
             Text(member.name)
@@ -24,6 +27,7 @@ struct FamilyNodeView: View {
                 .foregroundStyle(.secondary)
         }
         .padding(12)
+        .accessibilityElement(children: .combine)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
         .overlay(
             RoundedRectangle(cornerRadius: 12)

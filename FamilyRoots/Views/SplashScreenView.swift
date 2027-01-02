@@ -30,13 +30,16 @@ struct SplashScreenView: View {
                     .opacity(isAnimating ? 1 : 0.4)
                     .animation(.easeOut(duration: 0.7), value: isAnimating)
                 }
-                .onAppear {
+                .task {
                     isAnimating = true
-
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {
-                        withAnimation {
-                            isActive = true
-                        }
+                    do {
+                        try await Task.sleep(for: .seconds(1.6))
+                    } catch {
+                        return
+                    }
+                    guard !Task.isCancelled else { return }
+                    withAnimation {
+                        isActive = true
                     }
                 }
             }
